@@ -107,19 +107,34 @@
       origin:"Wombat's City Hostel London, 7 Dock Street, London"
     },
     "Sept 13":{
-      title:"Wombat’s → St Pancras International",
-      summary:"This is your Eurostar morning; station check-in and security require substantially more time than a normal train.",
+      title:"Wombat’s → Nora Café",
+      summary:"Breakfast is your first stop: walk from Wombat’s to Nora Café before returning for your bags.",
       steps:[
-        "Walk about 8 minutes to Aldgate East.",
-        "Take the Hammersmith & City line westbound directly to King’s Cross St Pancras.",
-        "Follow signs through the station to St Pancras International and Eurostar departures.",
-        "Have both passports and digital tickets ready before joining the Eurostar queue."
+        "Leave Wombat’s at 08:20 after checking out and leaving bags with reception.",
+        "Walk about 12–15 minutes north-west to 9 Wentworth Street.",
+        "Arrive around 08:35 for your full English breakfast at Nora Café.",
+        "Ask for the bill when ordering so you can leave promptly at 09:15."
       ],
-      time:"About 30–40 min",
-      leave:"Leave around 09:15–09:30",
-      destination:"St Pancras International, London",
+      time:"About 12–15 min walking",
+      leave:"Leave Wombat’s at 08:20",
+      destination:"Nora Cafe, 9 Wentworth Street, London",
       origin:"Wombat's City Hostel London, 7 Dock Street, London",
-      note:"Recheck Eurostar’s recommended arrival time before the trip; do not treat this like a regular domestic train."
+      mode:"walking",
+      nextJourney:{
+        title:"Wombat’s → St Pancras International",
+        summary:"After breakfast, return for the bags and use a taxi for the final Eurostar transfer. This protects your station buffer.",
+        steps:[
+          "09:15 — Take a taxi from Nora Café back to Wombat’s.",
+          "Collect bags and leave Wombat’s again by 09:35.",
+          "Take a taxi directly to St Pancras International; do not switch to the Tube with luggage.",
+          "Aim to arrive by 10:00, with passports and digital tickets ready for the Eurostar queue."
+        ],
+        time:"About 20–25 min by taxi",
+        leave:"Leave Wombat’s again by 09:35",
+        destination:"St Pancras International, London",
+        origin:"Wombat's City Hostel London, 7 Dock Street, London",
+        note:"Recheck Eurostar’s recommended arrival time before the trip; do not treat this like a regular domestic train."
+      }
     },
     "Sept 14":{
       title:"Paris accommodation → Musée Picasso",
@@ -206,6 +221,7 @@
     "Leake Street Tunnel, London":[51.5010,-0.1123],
     "Camden Market, London":[51.5415,-0.1466],
     "Buckingham Palace, London":[51.5014,-0.1419],
+    "Nora Cafe, 9 Wentworth Street, London":[51.5167,-0.0753],
     "St Pancras International, London":[51.5320,-0.1233],
     "8 Rue du Pont aux Choux, Paris":[48.8578,2.3625],
     "Musée Picasso Paris, 5 Rue de Thorigny, Paris":[48.8596,2.3624],
@@ -264,6 +280,20 @@
           mapLegsHtml+'</div></details>';
       }).join('')+'</div>';
     }
+    var nextJourneyHtml="";
+    if(route.nextJourney){
+      var next=route.nextJourney;
+      nextJourneyHtml='<section class="daily-transit__next-journey" aria-label="Second journey of the day">'+
+        '<p class="daily-transit__eyebrow">Second journey of the day</p>'+
+        '<h3>🚕 '+escapeHtml(next.title)+'</h3>'+
+        '<p class="daily-transit__summary">'+escapeHtml(next.summary)+'</p>'+
+        '<ol class="daily-transit__steps">'+next.steps.map(function(step){return "<li>"+escapeHtml(step)+"</li>";}).join("")+"</ol>"+
+        '<div class="daily-transit__meta"><span>⏱ '+escapeHtml(next.time)+'</span><span>🕒 '+escapeHtml(next.leave)+'</span></div>'+
+        (next.note?'<p class="daily-transit__note"><strong>Check before leaving:</strong> '+escapeHtml(next.note)+'</p>':"")+
+        '<div class="daily-transit__map-actions">'+
+        '<a class="daily-transit__link" target="_blank" rel="noopener" href="'+directionsUrl(next)+'">🗺 Google Maps →</a>'+
+        '<a class="daily-transit__link daily-transit__link--citymapper" target="_blank" rel="noopener" href="'+citymapperUrl(next)+'">🚇 Citymapper →</a></div></section>';
+    }
     section.innerHTML=
       '<p class="daily-transit__eyebrow">First journey of the day</p>'+
       '<h3>🚇 '+escapeHtml(route.title)+'</h3>'+
@@ -275,7 +305,8 @@
       (route.note?'<p class="daily-transit__note"><strong>Check before leaving:</strong> '+escapeHtml(route.note)+'</p>':"")+
       '<div class="daily-transit__map-actions">'+
       '<a class="daily-transit__link" target="_blank" rel="noopener" href="'+directionsUrl(route)+'">🗺 '+(route.alternatives?'Direct route in Google Maps':'Google Maps')+' →</a>'+
-      '<a class="daily-transit__link daily-transit__link--citymapper" target="_blank" rel="noopener" href="'+citymapperUrl(route)+'">🚇 '+(route.alternatives?'Direct route in Citymapper':'Citymapper')+' →</a></div>';
+      '<a class="daily-transit__link daily-transit__link--citymapper" target="_blank" rel="noopener" href="'+citymapperUrl(route)+'">🚇 '+(route.alternatives?'Direct route in Citymapper':'Citymapper')+' →</a></div>'+
+      nextJourneyHtml;
     heading.insertAdjacentElement("afterend",section);
   });
   window.TripRoutes=routes;
