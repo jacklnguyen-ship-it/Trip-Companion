@@ -93,17 +93,17 @@
       note:"Build in at least 20 minutes at Waterloo to find the platform; long-distance platforms can be a substantial walk."
     },
     "Sept 12":{
-      title:"Wombat’s → Camden Market",
-      summary:"Start at Camden Town for the canal walk, then continue north through the market toward the Stables.",
+      title:"Wombat’s → Buckingham Palace",
+      summary:"Begin with the palace exterior and Victoria Memorial, then walk through St James’s Park toward Westminster.",
       steps:[
         "Walk about 8 minutes to Aldgate East.",
-        "Take the Hammersmith & City line westbound to King’s Cross St Pancras.",
-        "Change to the Northern line northbound and get off at Camden Town.",
-        "Walk toward Camden Lock and continue into Camden Market."
+        "Take the District line westbound to Victoria.",
+        "Walk about 10 minutes to Buckingham Palace and the Victoria Memorial.",
+        "Continue through St James’s Park to Westminster after the palace stop."
       ],
       time:"About 35–45 min",
-      leave:"08:45 as planned",
-      destination:"Camden Market, London",
+      leave:"Leave by 08:30",
+      destination:"Buckingham Palace, London",
       origin:"Wombat's City Hostel London, 7 Dock Street, London"
     },
     "Sept 13":{
@@ -205,6 +205,7 @@
     "Tower Hill Underground Station, London":[51.5105,-0.0762],
     "Leake Street Tunnel, London":[51.5010,-0.1123],
     "Camden Market, London":[51.5415,-0.1466],
+    "Buckingham Palace, London":[51.5014,-0.1419],
     "St Pancras International, London":[51.5320,-0.1233],
     "8 Rue du Pont aux Choux, Paris":[48.8578,2.3625],
     "Musée Picasso Paris, 5 Rue de Thorigny, Paris":[48.8596,2.3624],
