@@ -23,6 +23,7 @@ const fixtureFiles = [
   "trip-tools.js",
   "claim-organizer.css",
   "claim-organizer.js",
+  "everyday-expenses.js",
   "floating-shortcuts.css",
   "floating-shortcuts.js",
   "private-vault.css",

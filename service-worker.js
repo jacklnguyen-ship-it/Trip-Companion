@@ -1,9 +1,10 @@
-const CACHE_NAME='trip-companion-20260822-16';
+const CACHE_NAME='trip-companion-20260823-17';
 const CORE=[
   './','./index.html','./maria.html','./manifest.json','./manifest-maria.json',
   './guide-map.css','./guide-map-v2.js','./home-intelligence.css','./home-intelligence.js',
   './travel-readiness.css','./trip-tools.css','./trip-tools.js',
   './claim-organizer.css','./claim-organizer.js',
+  './everyday-expenses.js',
   './floating-shortcuts.css','./floating-shortcuts.js',
   './private-vault.css','./private-vault.js',
   './final-polish.css','./final-polish.js','./french-audio-v2.js',
