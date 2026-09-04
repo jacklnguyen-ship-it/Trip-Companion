@@ -1,6 +1,7 @@
-const CACHE_NAME='trip-companion-20260823-17';
+const CACHE_NAME='trip-companion-20260904-photography-1';
 const CORE=[
   './','./index.html','./maria.html','./manifest.json','./manifest-maria.json',
+  './photography-guide.html','./assets/frame_3.jpg','./assets/frame_5.jpg','./assets/frame_9.jpg','./assets/frame_11.jpg','./assets/frame_13.jpg',
   './guide-map.css','./guide-map-v2.js','./home-intelligence.css','./home-intelligence.js',
   './travel-readiness.css','./trip-tools.css','./trip-tools.js',
   './claim-organizer.css','./claim-organizer.js',
